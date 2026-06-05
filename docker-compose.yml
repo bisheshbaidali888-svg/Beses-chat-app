@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5000"
+    container_name: chat-backend
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3002:3000"
+    container_name: chat-frontend
+    depends_on:
+      - backend
